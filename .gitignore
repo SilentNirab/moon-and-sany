@@ -1,0 +1,11 @@
+.netlify
+dist
+assets/media/video-*.mp4
+assets/art/locket-blank.jpg
+assets/art/locket-luxury-raw.jpg
+assets/art/locket-couple.jpg
+assets/art/gold-bow.jpg
+assets/art/gold-seal.jpg
+assets/art/love-heart-3d.jpg
+.DS_Store
+Thumbs.db

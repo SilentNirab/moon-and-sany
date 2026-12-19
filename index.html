@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love in the City — Moon &amp; Sany</title>
+  <meta name="description" content="A snowy midnight love letter, 3D memory journey, and interactive city crafted with love by Sany for his wife, Moon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italiana&family=Plus+Jakarta+Sans:wght@400;500;600&family=Reenie+Beanie&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-Page Atmospheric Multi-Depth Bokeh Snowfall (like reference snowfall.mp4) -->
+  <canvas id="globalSnowCanvas" class="global-snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Pink Ring Cursor (desktop pointer only) -->
+  <div class="vd-cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="vd-cursor-dot"></span>
+  </div>
+
+  <!-- Confetti / Heart & Sparkle Burst Layer -->
+  <canvas id="celebrationCanvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Official YouTube IFrame Background Music Player (Ed Sheeran - Perfect: 2Vv-BfVoq4g) -->
+  <div id="ytMusicHost" class="yt-music-host" aria-hidden="true">
+    <div id="ytMusicPlayer"></div>
+  </div>
+  <!-- Fallback audio if YouTube is unavailable/offline -->
+  <audio id="bgMusic" src="assets/media/theme.mp3" loop preload="none" playsinline></audio>
+
+  <!-- Subtle Floating Autoplay Unlock Prompt (shown only if browser pauses autoplay before first tap) -->
+  <button type="button" class="music-unlock-toast" id="musicUnlockToast" hidden>
+    <span class="unlock-note" aria-hidden="true">&#9835;</span>
+    <span>Tap anywhere to play &ldquo;Perfect&rdquo;</span>
+    <span class="unlock-heart" aria-hidden="true">&hearts;</span>
+  </button>
+
+  <!-- Fixed Minimal Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-left">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#love-3d" class="header-link">Love in 3D</a>
+        <a href="#city-game" class="header-link">Love City</a>
+        <a href="#memory-gallery" class="header-link">Album</a>
+      </nav>
+    </div>
+
+    <a href="#hero" class="header-logo" aria-label="Love in the City — Moon and Sany">
+      <svg width="88" height="36" viewBox="0 0 88 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Intertwined Twin Love Hearts Emblem -->
+        <path d="M34 27C34 27 22 19.8 22 12.6C22 9.1 24.8 6.5 28.1 6.5C30.4 6.5 32.5 7.8 34 9.7C35.5 7.8 37.6 6.5 39.9 6.5C43.2 6.5 46 9.1 46 12.6C46 19.8 34 27 34 27Z" fill="#FFFFFF" opacity="0.92"/>
+        <path d="M54 27C54 27 42 19.8 42 12.6C42 9.1 44.8 6.5 48.1 6.5C50.4 6.5 52.5 7.8 54 9.7C55.5 7.8 57.6 6.5 59.9 6.5C63.2 6.5 66 9.1 66 12.6C66 19.8 54 27 54 27Z" fill="#FFFFFF" opacity="0.32"/>
+        <path d="M44 29.5C44 29.5 33.5 22.8 33.5 15.8C33.5 12.3 36.2 9.8 39.4 9.8C41.4 9.8 43.1 10.9 44 12.5C44.9 10.9 46.6 9.8 48.6 9.8C51.8 9.8 54.5 12.3 54.5 15.8C54.5 22.8 44 29.5 44 29.5Z" fill="#FE85C8" stroke="#010822" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>
+    </a>
+
+    <div class="header-right">
+      <button type="button" class="audio-pill-btn is-playing" id="audioToggle" aria-label="Toggle romantic theme song" aria-pressed="true" title="Toggle romantic theme song">
+        <span class="audio-status-label" id="audioStatusLabel">Music On</span>
+        <span class="audio-circle">
+          <span class="eq-bars" aria-hidden="true">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Glass Quick-Navigation Drawer -->
+  <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile navigation" hidden>
+    <a href="#hero" class="mobile-nav-link">Home &hearts;</a>
+    <a href="#love-3d" class="mobile-nav-link">Our Love in 3D</a>
+    <a href="#city-game" class="mobile-nav-link">Snowy Love City</a>
+    <a href="#memory-gallery" class="mobile-nav-link">56-Photo Love Album</a>
+    <button type="button" class="mobile-nav-link mobile-nav-letter" id="mobileOpenLetterBtn">Sany's Secret Love Letter &hearts;</button>
+  </nav>
+
+  <main>
+    <!-- ============================================================
+         1. HERO SECTION — Open 3D Gold Locket & "Love in the City"
+         ============================================================ -->
+    <section class="hero-section" id="hero">
+      <!-- Left Floating Love Ribbon (inside Hero only) -->
+      <button type="button" class="side-ribbon" id="openSecretLetterBtn" title="Open Sany's Love Letter for Moon">
+        <span class="ribbon-top">Endless Love</span>
+        <span class="ribbon-bottom">Moon &hearts; Sany</span>
+      </button>
+
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="locket-stage" id="heroLocket3D">
+          <div class="locket-aura" aria-hidden="true"></div>
+          <div class="locket-wrap">
+            <img
+              src="assets/art/locket-couple.png?v=2"
+              alt="Open 3D gold heart locket holding portraits of Moon and Sany"
+              class="locket-img"
+            />
+            <div class="locket-sparkles" aria-hidden="true">
+              <span class="sparkle s1"></span>
+              <span class="sparkle s2"></span>
+              <span class="sparkle s3"></span>
+              <span class="sparkle s4"></span>
+              <span class="sparkle s5"></span>
+              <span class="sparkle s6"></span>
+              <span class="sparkle s7"></span>
+            </div>
+          </div>
+          <div class="locket-names">
+            <span class="name-rule" aria-hidden="true"></span>
+            <span class="name-gold">Moon</span>
+            <span class="locket-amp">&hearts;</span>
+            <span class="name-gold">Sany</span>
+            <span class="name-rule" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <h1 class="hero-title" aria-label="Love in the City">
+          Love in the <span class="blur-word"><span class="b1">C</span><span class="b2">i</span><span class="b3">t</span><span class="b4">y</span></span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Every snowy window and starlit street holds a piece of our love story, Moon.
+          Scroll through our 3D memories — and find all 11 hidden hearts to unlock your grand love letter!
+        </p>
+
+        <div class="hero-actions">
+          <a href="#love-3d" class="split-pill-cta">
+            <span class="pill-main">Begin Our Love Story</span>
+            <span class="pill-circle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3D Gold Cupid Bow & Arrow Divider (3D Scroll-Animated) -->
+      <div class="bow-divider" id="heroBow3D" aria-hidden="true">
+        <img src="assets/art/gold-bow.png" alt="" class="bow-img" />
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. HOW OUR LOVE UNFOLDS — 3 Midnight Glow Cards
+         ============================================================ -->
+    <section class="howto-section" id="how-to-play">
+      <div class="container">
+        <p class="eyebrow">How our love unfolds</p>
+
+        <div class="howto-grid">
+          <article class="howto-card card-left tilt-3d">
+            <div class="howto-top-glow" aria-hidden="true"></div>
+            <div class="howto-card-content">
+              <h3 class="howto-title">Glide through<br/>3D memories</h3>
+              <p class="howto-copy">
+                Scroll gently through our floating 3D winter gallery — each frame holds a moment Sany keeps close to his heart.
+              </p>
+            </div>
+          </article>
+
+          <article class="howto-card card-center tilt-3d">
+            <div class="howto-top-glow" aria-hidden="true"></div>
+            <div class="howto-card-content">
+              <h3 class="howto-title">Found a heart?<br/><span class="desktop-only">click</span><span class="mobile-only">tap</span></h3>
+              <p class="howto-copy">
+                Inside the snowy city, each glowing heart opens a 3D pink love envelope with a Polaroid and handwritten note for Moon.
+              </p>
+            </div>
+          </article>
+
+          <article class="howto-card card-right tilt-3d">
+            <div class="howto-top-glow" aria-hidden="true"></div>
+            <div class="howto-card-content">
+              <h3 class="howto-title">Unlock<br/>every love note</h3>
+              <p class="howto-copy">
+                Collect all 11 moments of love — plus the secret golden rose by the Flowers shop — to reveal Sany's secret love letter!
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. KEYHOLE SCROLL PORTAL TRANSITION
+         ============================================================ -->
+    <section class="keyhole-section" id="keyholeSection" aria-hidden="true">
+      <div class="keyhole-sticky">
+        <div class="keyhole-portal" id="keyholePortal">
+          <svg class="keyhole-svg" viewBox="0 0 240 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="keyholeGrad" cx="55%" cy="62%" r="65%">
+                <stop offset="0%" stop-color="#FE85C8"/>
+                <stop offset="42%" stop-color="#F53578" stop-opacity="0.88"/>
+                <stop offset="76%" stop-color="#7E002C" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#010822" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="keyholeShade" cx="30%" cy="28%" r="58%">
+                <stop offset="0%" stop-color="#010822" stop-opacity="0.96"/>
+                <stop offset="55%" stop-color="#010822" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#FE85C8" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <path d="M120 20C67 20 24 63 24 116C24 150.7 42.4 181.1 70 198L34 440H206L170 198C197.6 181.1 216 150.7 216 116C216 63 173 20 120 20Z" fill="url(#keyholeGrad)"/>
+            <path d="M120 20C67 20 24 63 24 116C24 150.7 42.4 181.1 70 198L34 440H206L170 198C197.6 181.1 216 150.7 216 116C216 63 173 20 120 20Z" fill="url(#keyholeShade)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. NEW SHOWSTOPPER: 3D IMAGES SCROLL ANIMATION STAGE
+            "Our Love in 3D"
+         ============================================================ -->
+    <section class="love3d-section" id="love-3d">
+      <div class="love3d-sticky">
+        <!-- Floating 3D Twin-Heart Love Ornament behind the 3D carousel -->
+        <div class="love3d-ornament-backdrop" id="love3dOrnament" aria-hidden="true">
+          <img src="assets/art/love-heart-3d.png" alt="" class="love3d-ornament-img" />
+        </div>
+
+        <div class="love3d-header">
+          <p class="eyebrow love3d-eyebrow">Scroll gently to glide in 3D</p>
+          <h2 class="love3d-title" aria-label="Our Love in 3D">
+            Our <span class="blur-word"><span class="b1">L</span><span class="b2">o</span><span class="b3">v</span><span class="b2">e</span></span> in 3D
+          </h2>
+        </div>
+
+        <div class="love3d-viewport" id="love3dViewport">
+          <div class="love3d-track" id="love3dTrack">
+            <!-- Populated with 8 curated 3D scroll-animated memory cards by app.js -->
+          </div>
+        </div>
+
+        <div class="love3d-footer-hud">
+          <button type="button" class="love3d-step-btn" id="love3dPrev" aria-label="Previous 3D memory">&lsaquo;</button>
+          <div class="love3d-caption-wrap">
+            <span class="love3d-active-chapter" id="love3dActiveChapter">Mustard Fields</span>
+            <p class="love3d-active-caption" id="love3dActiveCaption">Wrapped inside one warm shawl together — my favorite home.</p>
+          </div>
+          <button type="button" class="love3d-step-btn" id="love3dNext" aria-label="Next 3D memory">&rsaquo;</button>
+        </div>
+
+        <div class="love3d-progress-dots" id="love3dDots" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. WHAT'S INSIDE MY LOVE — Interactive 3D Fanned Card Deck
+         ============================================================ -->
+    <section class="gifts-section" id="gifts">
+      <div class="container">
+        <h2 class="section-display-title" aria-label="What's inside my love">
+          <span class="title-line"><span class="blur-word"><span class="b3">W</span><span class="b2">h</span><span class="b2">a</span><span class="b1">t</span><span class="b1">'s</span></span> inside</span>
+          <span class="title-line"><span class="blur-word"><span class="b3">m</span><span class="b2">y</span></span> love</span>
+        </h2>
+
+        <div class="card-deck" id="giftDeck">
+          <article class="fan-card" data-card-index="0" data-action="scroll-city" tabindex="0">
+            <div class="fan-card-glow" aria-hidden="true"></div>
+            <h3 class="fan-card-title">11 Love<br/>Notes</h3>
+            <p class="fan-card-copy">
+              Hidden across our snowy city — each glowing heart reveals a Polaroid memory &amp; a handwritten note from Sany.
+            </p>
+            <div class="fan-card-seal">
+              <div class="seal-glow" aria-hidden="true"></div>
+              <img src="assets/art/gold-seal.png" alt="Gold S and M wax seal" />
+            </div>
+            <span class="fan-card-hint">Click to explore city &rarr;</span>
+          </article>
+
+          <article class="fan-card is-active" data-card-index="1" data-action="scroll-3d" tabindex="0">
+            <div class="fan-card-glow" aria-hidden="true"></div>
+            <h3 class="fan-card-title">Our Love<br/>in 3D</h3>
+            <p class="fan-card-copy">
+              Glide through 12 floating 3D memories framed by sparkling twin hearts as you scroll!
+            </p>
+            <div class="fan-card-seal">
+              <div class="seal-glow" aria-hidden="true"></div>
+              <img src="assets/art/gold-seal.png" alt="Gold S and M wax seal" />
+            </div>
+            <span class="fan-card-hint">Click to glide in 3D &rarr;</span>
+          </article>
+
+          <article class="fan-card" data-card-index="2" data-action="scroll-gallery" tabindex="0">
+            <div class="fan-card-glow" aria-hidden="true"></div>
+            <h3 class="fan-card-title">56 Love<br/>Photos</h3>
+            <p class="fan-card-copy">
+              Every café date, heritage walk, golden mustard field, saree shoot, and starry evening we shared — all in one album.
+            </p>
+            <div class="fan-card-seal">
+              <div class="seal-glow" aria-hidden="true"></div>
+              <img src="assets/art/gold-seal.png" alt="Gold S and M wax seal" />
+            </div>
+            <span class="fan-card-hint">Click to view all 56 photos &rarr;</span>
+          </article>
+
+          <article class="fan-card" data-card-index="3" data-action="open-secret" tabindex="0">
+            <div class="fan-card-glow" aria-hidden="true"></div>
+            <h3 class="fan-card-title">The Secret<br/>Rose</h3>
+            <p class="fan-card-copy">
+              Look closely near the glowing Flowers shop in the snowy street — or open Sany's forever promise just for you, Moon.
+            </p>
+            <div class="fan-card-seal">
+              <div class="seal-glow" aria-hidden="true"></div>
+              <img src="assets/art/gold-seal.png" alt="Gold S and M wax seal" />
+            </div>
+            <span class="fan-card-hint">Click for your secret love letter &rarr;</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. INTERACTIVE SNOWY CITY HIDDEN-LOVE GAME
+         ============================================================ -->
+    <section class="city-section" id="city-game">
+      <div class="city-lead">
+        <div class="city-skyline-bg" aria-hidden="true"></div>
+        <div class="container city-lead-inner">
+          <h2 class="city-heading" aria-label="Find 11 moments of our love">
+            Explore our snowy city &amp; find<br/>
+            <span class="blur-word"><span class="b1">11</span></span> moments of
+            <span class="blur-word"><span class="b2">o</span><span class="b3">u</span><span class="b2">r</span></span> love
+          </h2>
+          <p class="city-subcopy">
+            Look for the gentle glowing glints in the windows, balconies, taxi, café, and under the moon.
+            <span class="mobile-only">Swipe left &amp; right across the snowy street to explore every building!</span>
+            <span class="desktop-only">Psst — there's also a secret golden rose tucked inside the Flowers boutique!</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Mobile-Friendly Landmark Quick-Jump Pills (visible on mobile/tablet) -->
+      <div class="city-mobile-bar">
+        <div class="city-hud-mobile" role="status" aria-live="polite">
+          <div class="counter-pill">
+            <span class="counter-label">Found:</span>
+            <strong class="counter-value" id="foundCountTextMobile">0 / 11</strong>
+          </div>
+          <button type="button" class="hud-action-pill" id="hintBtnMobile" title="Highlight an unfound love moment">
+            <span>Hint</span>
+            <span aria-hidden="true">&#10024;</span>
+          </button>
+          <button type="button" class="hud-action-pill hud-secret-pill" id="hudGrandBtnMobile" title="Open Sany's Secret Rose Love Letter">
+            <span>Rose</span>
+            <span aria-hidden="true">&hearts;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="city-stage-outer" id="cityStageOuter">
+        <div class="city-scroll-viewport" id="cityViewport">
+          <div class="city-canvas-wrap" id="cityCanvasWrap">
+            <img
+              src="assets/art/snowy-city.jpg"
+              alt="Snowy midnight Parisian winter street illustration with hidden romantic love notes for Moon"
+              class="city-illustration"
+              draggable="false"
+            />
+
+            <!-- Twinkling Light Bulbs & Warm Window Flicker Layer (aligned to new city) -->
+            <div class="city-lights" aria-hidden="true">
+              <span class="light-bulb lb-moon" style="left: 59.8%; top: 9.8%;"></span>
+              <span class="light-bulb lb-lamp" style="left: 49.4%; top: 65.4%;"></span>
+              <span class="light-bulb lb-1" style="left: 6.5%; top: 75.5%;"></span>
+              <span class="light-bulb lb-2" style="left: 27.4%; top: 75.5%;"></span>
+              <span class="light-bulb lb-3" style="left: 43.7%; top: 73.8%;"></span>
+              <span class="light-bulb lb-4" style="left: 81.2%; top: 74.8%;"></span>
+              <span class="light-bulb lb-5" style="left: 87.4%; top: 74.8%;"></span>
+              <span class="light-bulb lb-6" style="left: 61.8%; top: 74.5%;"></span>
+              <span class="light-bulb lb-7" style="left: 61.8%; top: 45.2%;"></span>
+              <span class="light-bulb lb-8" style="left: 61.8%; top: 59.5%;"></span>
+            </div>
+
+            <!-- Warm Window Candlelight Shimmer Overlays -->
+            <div class="city-window-glows" aria-hidden="true">
+              <span class="win-shimmer ws-1" style="left: 61.8%; top: 45.2%;"></span>
+              <span class="win-shimmer ws-2" style="left: 61.8%; top: 59.5%;"></span>
+              <span class="win-shimmer ws-3" style="left: 61.8%; top: 74.5%;"></span>
+              <span class="win-shimmer ws-4" style="left: 17.5%; top: 78.2%;"></span>
+              <span class="win-shimmer ws-5" style="left: 84.2%; top: 79.0%;"></span>
+            </div>
+
+            <!-- Animated Floating Love Embers rising from glowing windows (living city atmosphere) -->
+            <div class="city-floating-hearts" aria-hidden="true">
+              <span class="city-ember ce-1" style="left: 61.8%; top: 43.5%;">&hearts;</span>
+              <span class="city-ember ce-2" style="left: 17.5%; top: 75.0%;">&hearts;</span>
+              <span class="city-ember ce-3" style="left: 84.2%; top: 76.0%;">&hearts;</span>
+              <span class="city-ember ce-4" style="left: 61.8%; top: 57.5%;">&hearts;</span>
+            </div>
+
+            <!-- Interactive Hidden Love Hotspots (populated by app.js) -->
+            <div class="city-hotspots" id="cityHotspots"></div>
+
+            <!-- Bottom-Right Love Credit -->
+            <span class="city-credit">made with love by Sany for Moon</span>
+          </div>
+        </div>
+
+        <!-- Mobile Horizontal Edge Pan Controls (< and > — zero overlap, zero vertical scroll trap) -->
+        <div class="city-pan-controls" aria-label="Scroll across snowy city">
+          <button type="button" class="pan-btn pan-left" data-pan="left" aria-label="Pan left">&lsaquo;</button>
+          <button type="button" class="pan-btn pan-right" data-pan="right" aria-label="Pan right">&rsaquo;</button>
+        </div>
+
+        <!-- Floating Frosted Glass Counter Bar (Desktop) -->
+        <div class="city-hud" id="cityHud">
+          <div class="counter-pill" id="counterPill" role="status" aria-live="polite">
+            <span class="counter-label">You found:</span>
+            <strong class="counter-value" id="foundCountText">0 / 11 moments</strong>
+          </div>
+          <button type="button" class="hud-action-pill" id="hintBtn" title="Highlight an unfound love moment">
+            <span>Hint</span>
+            <span aria-hidden="true">&#10024;</span>
+          </button>
+          <button type="button" class="hud-action-pill hud-secret-pill" id="hudGrandBtn" title="Open Sany's Secret Rose Love Letter">
+            <span>Secret Rose</span>
+            <span aria-hidden="true">&hearts;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Quick-Jump Building Tabs below the Snowy City -->
+      <div class="city-landmark-jumps" aria-label="Jump to city buildings">
+        <button type="button" class="landmark-pill is-active" data-city-jump="0">Café &amp; Taxi</button>
+        <button type="button" class="landmark-pill" data-city-jump="0.35">Fire Escape</button>
+        <button type="button" class="landmark-pill" data-city-jump="0.64">Balconies &amp; Moon</button>
+        <button type="button" class="landmark-pill" data-city-jump="1">Flowers Shop</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. COMPLETE 56-PHOTO LOVE ALBUM (3D Tilt + Scroll Reveal)
+         ============================================================ -->
+    <section class="gallery-section" id="memory-gallery">
+      <div class="container">
+        <p class="eyebrow">All 56 keepsake love moments</p>
+        <h2 class="section-display-title gallery-title" aria-label="Our Love Album">
+          Our <span class="blur-word"><span class="b2">L</span><span class="b3">o</span><span class="b2">v</span><span class="b1">e</span></span> Album
+        </h2>
+        <p class="section-subcopy">
+          Every single treasured photo of us — click any Polaroid below to open its 3D pink love envelope and read Sany's note inside.
+        </p>
+
+        <div class="chapter-filters" role="tablist" aria-label="Filter photos by chapter">
+          <button type="button" class="filter-pill is-active" data-chapter="all" role="tab" aria-selected="true">All 56 Love Moments</button>
+          <button type="button" class="filter-pill" data-chapter="cafe" role="tab" aria-selected="false">Café &amp; City Dates</button>
+          <button type="button" class="filter-pill" data-chapter="saree" role="tab" aria-selected="false">Saree &amp; Heritage</button>
+          <button type="button" class="filter-pill" data-chapter="adventures" role="tab" aria-selected="false">Sweet Adventures</button>
+          <button type="button" class="filter-pill" data-chapter="mustard" role="tab" aria-selected="false">Mustard Fields</button>
+          <button type="button" class="filter-pill" data-chapter="river" role="tab" aria-selected="false">By the River</button>
+          <button type="button" class="filter-pill" data-chapter="mist" role="tab" aria-selected="false">Misty Mornings</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Populated dynamically by app.js with all 56 photos -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-heart-emblem" aria-hidden="true">&hearts;</div>
+      <p class="footer-quote">
+        &ldquo;In every season, under every snowy sky, my favorite place will always be right beside you, Moon.&rdquo;
+      </p>
+      <p class="footer-signoff">With endless love, <strong>Sany</strong></p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       MODAL A: 3D-ANIMATED HEART ENVELOPE LOVE MODAL
+       ============================================================ -->
+  <div class="modal-backdrop" id="valentineModal" role="dialog" aria-modal="true" aria-labelledby="valentineMessageText" hidden>
+    <div class="modal-top-bar">
+      <button type="button" class="modal-back-btn" id="closeValentineModal">
+        <span aria-hidden="true">&lsaquo;</span>
+        <span>Back</span>
+      </button>
+      <div class="modal-nav-arrows">
+        <button type="button" class="modal-step-btn" id="prevMemoryBtn" aria-label="Previous love memory">&lsaquo;</button>
+        <span class="modal-step-counter" id="modalStepCounter">1 / 56</span>
+        <button type="button" class="modal-step-btn" id="nextMemoryBtn" aria-label="Next love memory">&rsaquo;</button>
+      </div>
+    </div>
+
+    <div class="valentine-modal-scroll">
+      <div class="valentine-modal-content">
+        <span class="valentine-chapter-badge" id="valentineChapterBadge">Love Moment #1 &bull; By the River</span>
+
+        <!-- 3D Heart Envelope matching reference -->
+        <div class="heart-envelope" id="heartEnvelope">
+          <div class="heart-flap-stage">
+            <div class="heart-flap" id="heartFlap">
+              <svg class="heart-flap-bg" viewBox="0 0 420 340" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <clipPath id="upperHeartClip">
+                    <path d="M210 10 C150 65 28 158 28 242 C28 302 76 336 128 336 C168 336 196 314 210 286 C224 314 252 336 292 336 C344 336 392 302 392 242 C392 158 270 65 210 10 Z"/>
+                  </clipPath>
+                </defs>
+                <g clip-path="url(#upperHeartClip)">
+                  <rect width="420" height="340" fill="#F53578"/>
+                  <text x="14" y="135" class="flap-script">love you</text>
+                  <text x="180" y="195" class="flap-script">love you</text>
+                  <text x="30" y="270" class="flap-script">forever Moon</text>
+                  <text x="190" y="318" class="flap-script">love you</text>
+                </g>
+              </svg>
+
+              <figure class="taped-polaroid">
+                <span class="washi-tape tape-tl" aria-hidden="true"></span>
+                <span class="washi-tape tape-br" aria-hidden="true"></span>
+                <div class="polaroid-frame">
+                  <img id="valentinePhoto" src="assets/media/photo-05.jpg" alt="Memory of Sany and Moon" />
+                </div>
+                <figcaption class="polaroid-caption" id="polaroidCaption">Moon &amp; Sany</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="heart-body">
+            <svg class="heart-body-svg" viewBox="0 0 420 360" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M210 350 C210 350 28 240 28 118 C28 52 78 12 132 12 C170 12 197 34 210 62 C223 34 250 12 288 12 C342 12 392 52 392 118 C392 240 210 350 210 350 Z" fill="#FE85C8"/>
+            </svg>
+            <div class="heart-message-wrap">
+              <p class="heart-message" id="valentineMessageText">
+                You are the quiet warmth in every winter morning, Moon.
+              </p>
+              <span class="heart-signature">— With love, Sany</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="valentine-composer">
+          <label for="personalNoteInput" class="sr-only">Write your own love note to add to this keepsake</label>
+          <textarea
+            id="personalNoteInput"
+            class="valentine-textarea"
+            rows="2"
+            placeholder="Write your personal love note here to print on this keepsake card..."
+          ></textarea>
+
+          <div class="valentine-cta-row">
+            <button type="button" class="split-pill-cta" id="saveKeepsakeBtn">
+              <span class="pill-main" id="saveKeepsakeLabel">Save Love Keepsake</span>
+              <span class="pill-circle" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+          <p class="keepsake-feedback" id="keepsakeFeedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL B: "JUST FOR YOU" SECRET GOLDEN ROSE LOVE LETTER MODAL
+       ============================================================ -->
+  <div class="modal-backdrop" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="secretModalTitle" hidden>
+    <div class="modal-top-bar">
+      <button type="button" class="modal-back-btn" id="closeSecretModal">
+        <span aria-hidden="true">&lsaquo;</span>
+        <span>Back</span>
+      </button>
+    </div>
+
+    <div class="secret-modal-scroll">
+      <div class="secret-modal-content">
+        <div class="hex-rose-badge">
+          <img src="assets/art/gold-rose.jpg" alt="3D sculpted metallic gold rose" class="hex-rose-img" />
+        </div>
+
+        <h2 class="secret-title" id="secretModalTitle">
+          Just for <span class="blur-word"><span class="b1">y</span><span class="b2">o</span><span class="b3">u</span></span>
+        </h2>
+
+        <p class="secret-subtitle">
+          My dearest <strong>Moon</strong>, you found my secret golden rose — a love promise kept just for you.
+        </p>
+
+        <div class="love-letter-card">
+          <p>
+            From our quiet walks by the river and wrapping up under one shawl in the golden mustard fields,
+            to every foggy winter morning laughing in our helmets along brick country roads —
+            you turn the simplest days into memories I never want to forget.
+          </p>
+          <p>
+            Thank you for being my home, my peace, and the brightest light in my midnight sky.
+            No matter how many winters pass, I will always love you, again and again.
+          </p>
+          <p class="letter-closing">With all my love, forever yours — <strong>Sany</strong> &hearts;</p>
+        </div>
+
+        <div class="secret-cta-row">
+          <button type="button" class="split-pill-cta" id="secretExploreAlbumBtn">
+            <span class="pill-main">Explore All 56 Photos</span>
+            <span class="pill-circle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="app.js"></script>
+</body>
+</html>
