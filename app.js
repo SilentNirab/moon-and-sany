@@ -714,8 +714,10 @@
     if (!btn) return;
 
     const YT_VIDEO_ID = '2Vv-BfVoq4g';
+    const YT_START_SECONDS = 32; // Starts right at "Well, I found a girl, beautiful and sweet..."
     let ytPlayer = null;
     let ytReady = false;
+    let hasStartedOnce = false;
     let useFallback = false;
     let isMuted = false;
     let isPlaying = false;
@@ -768,6 +770,10 @@
         try {
           ytPlayer.setVolume(85);
           ytPlayer.unMute();
+          if (!hasStartedOnce) {
+            ytPlayer.seekTo(YT_START_SECONDS, true);
+            hasStartedOnce = true;
+          }
           ytPlayer.playVideo();
         } catch (_) {
           playFallback();
@@ -829,6 +835,7 @@
         videoId: YT_VIDEO_ID,
         playerVars: {
           autoplay: 1,
+          start: YT_START_SECONDS,
           loop: 1,
           playlist: YT_VIDEO_ID,
           controls: 0,
@@ -856,7 +863,7 @@
               removeUnlockListeners();
             } else if (event.data === S.ENDED) {
               if (!isMuted) {
-                ytPlayer.seekTo(0);
+                ytPlayer.seekTo(YT_START_SECONDS, true);
                 ytPlayer.playVideo();
               }
             } else if (event.data === S.PAUSED || event.data === S.CUED) {
